@@ -1,9 +1,8 @@
 defmodule Scry.Relational do
   @moduledoc """
-  The `relational` kind for [Scry](https://github.com/joetjen/scry)
-  (lang_spec.md §2/§7) -- a **degenerate kind**, not a stand-in for
+  The `relational` kind for Scry -- a **degenerate kind**, not a stand-in for
   grammar work that hasn't landed yet: `relational` has no EP1/EP2
-  vocabulary of its own, and lang_spec.md says so explicitly ("`relational`
+  vocabulary of its own ("`relational`
   and `olap` are core-only kinds today -- no grammar-contributing
   variant, because nothing beyond core's shared vocabulary has been
   needed for them"). Core's own `SELECT`/`WHERE`/`GROUP BY`/nested-`SELECT`
@@ -13,8 +12,8 @@ defmodule Scry.Relational do
   declaration with zero code from this package (`Scry.Core.TypeCheck`'s
   own `@degenerate_kinds ["relational", "olap"]`) -- so what does this
   package actually add? Two things, both real: a canonical dependency
-  name a relational application declares (`{:scry_relational, "~> 0.1"}`,
-  matching impl_spec.md §5's own consumption model), and `parse/1` below,
+  name a relational application declares (`{:scry_relational, "~> 0.1"}`),
+  and `parse/1` below,
   which mirrors every other `scry_<kind>`'s own `<Kind>.parse/1` entry
   point so relational code reads the same way graph/time-series/document
   code does, without every caller needing to know relational is the one

@@ -44,9 +44,9 @@ defmodule Scry.Relational.MixProject do
       # only: :test -- since Scry.Relational.parse/1 calls Scry.Core.
       # parse/1 at runtime; unlike scry_time_series, there is no
       # grammar fragment to compose here at all (relational is a
-      # degenerate kind, lang_spec.md §2/§7 -- see Scry.Relational's
+      # degenerate kind -- see Scry.Relational's
       # own moduledoc). Switch to a `~> x.y` Hex requirement once
-      # scry_core is actually published (impl_spec.md's own
+      # scry_core is actually published (following its own
       # dependency-versions convention).
       {:scry_core, path: "../scry_core"},
 
@@ -86,7 +86,7 @@ defmodule Scry.Relational.MixProject do
   end
 
   defp description do
-    "The relational kind for Scry (lang_spec.md §2/§7) -- a degenerate kind with no grammar " <>
+    "The relational kind for Scry -- a degenerate kind with no grammar " <>
       "of its own; Scry.Relational.parse/1 delegates directly to Scry.Core.parse/1."
   end
 
